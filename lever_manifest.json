@@ -1,0 +1,26 @@
+{
+  "slug": "scene-scale-normalizer",
+  "title": "Scene Scale Normalizer",
+  "hypothesis": "Candidates with inconsistent object scale, huge floors, or tiny details lose visual focus; normalizing scene scale should make comparisons cleaner.",
+  "changed_files": [
+    "pipeline_service/modules/renderer/render_service/render-pool.js",
+    "pipeline_service/modules/js_checker/module.py",
+    "lever_manifest.json"
+  ],
+  "strategy_flags": [
+    "render_validation",
+    "subject_bbox_focus",
+    "environment_geometry_filter",
+    "renderer_scale_recenter"
+  ],
+  "harness_flags": [
+    "no_expensive_generation",
+    "render_service_only_runtime_cost",
+    "js_checker_scale_warning_metadata"
+  ],
+  "risk_notes": [
+    "May shrink or crop intentionally large contextual structures when they look like broad flat environment geometry.",
+    "Subject detection is heuristic and uses mesh bounds, names, and flatness rather than semantic scene understanding.",
+    "Scale warnings from js_checker use whole-scene bbox only; finer subject/environment detection happens in the renderer."
+  ]
+}
